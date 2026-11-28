@@ -16,7 +16,7 @@
 | 審計專業 | qgisskill | QGIS 地圖自動化（宜蘭縣地政資料系統） |
 | 審計專業 | audit-secondbrain | 審計第二大腦 Obsidian 知識管理系統（安裝、批次轉換、知識重整） |
 | 審計專業 | audit-investigation-plan | 生成調查計畫（11 章節＋法規連結＋調閱清單＋缺失問卷） |
-| 審計專業 | audit-working-paper | 生成工作底稿／查核意見（四階段結構、金額與罰則取捨檢核） |
+| 審計專業 | audit-working-paper | 生成工作底稿／查核意見（四階段結構、金額與罰則取捨、總數明細表及表號引用） |
 | 審計專業 | ezbid-bidders | ezbid.tw 投標廠商資料抓取（下載各標案投標廠商名單） |
 | 審計專業 | audit-report-builder | 審計報告彙整（以調查計畫及工作底稿自動產出 Word 報告） |
 | 審計專業 | gov-intelligence | 政府地方情資分析（每日主動巡查縣市行政區域重要資訊，分析事件發展） |
@@ -192,7 +192,7 @@ python run_export.py --export-dir DIR # 指定匯出目錄
 |---|---|---|
 | `audit-secondbrain` | 安裝設定、批次轉換與分類（`/資料處理`）、查核意見四層歸檔、每週知識重整 | 「第二大腦」「知識重整」「/資料處理」 |
 | `audit-investigation-plan` | 調查計畫 11 章節＋相關法規連結＋調閱資料清單＋缺失評估問卷（MD＋WORD） | 「生成調查計畫」 |
-| `audit-working-paper` | 工作底稿／查核意見四階段結構；含金額認定、罰則取捨、無異常摘要及交稿檢核 | 「生成工作底稿」「查核意見」 |
+| `audit-working-paper` | 工作底稿／查核意見四階段結構；含金額認定、罰則取捨、查核事實總數明細表（表號、項次引用）、無異常摘要及交稿檢核 | 「生成工作底稿」「查核意見」 |
 
 **安裝指南**：`skills/audit-secondbrain/references/setup-guide.md`（15 個階段完整操作與進階設定）
 
