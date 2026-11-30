@@ -51,20 +51,17 @@ def dump_docx(path):
 
 
 def cmd_extract(args):
+    parts = []
     for p in args.input:
-        if not os.path.exists(p):
-            print(f"ERR: 找不到 {p}")
-            continue
-        text = dump_docx(p)
-        if args.output:
-            out = args.output
-            with open(out, "w", encoding="utf-8") as f:
-                f.write(f"# 來源：{os.path.basename(p)}\n\n{text}\n")
-            print(f"OK: {out}")
-        else:
-            print(f"======== {os.path.basename(p)} ========")
-            print(text)
-            print()
+        if not os.path.isfile(p) or not p.lower().endswith(".docx"):
+            raise SystemExit("找不到 DOCX 或須先轉檔：" + p)
+        parts.append("# 來源：" + os.path.basename(p) + "\n\n" + dump_docx(p))
+    text = "\n\n".join(parts)
+    if args.output:
+        with open(args.output, "w", encoding="utf-8") as f:
+            f.write(text)
+    else:
+        print(text)
 
 
 # ================================================================

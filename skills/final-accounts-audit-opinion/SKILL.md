@@ -41,12 +41,12 @@ description: 總決算審核意見自動生成 — 使用者提供調查/專案�
 對每一份參考檔案執行：
 
 ```powershell
-python "C:\Users\ymguan\.config\opencode\skills\final-accounts-audit-opinion\generate_opinion.py" extract --input "<報告路徑>" --output "<暫存\report.txt>"
-python "C:\Users\ymguan\.config\opencode\skills\final-accounts-audit-opinion\generate_opinion.py" extract --input "<核復(1)路徑>" --output "<暫存\reply1.txt>"
-python "C:\Users\ymguan\.config\opencode\skills\final-accounts-audit-opinion\generate_opinion.py" extract --input "<核復(2)路徑>" --output "<暫存\reply2.txt>"
+python "<本技能目錄>/generate_opinion.py" extract --input "<報告路徑>" --output "<暫存\report.txt>"
+python "<本技能目錄>/generate_opinion.py" extract --input "<核復(1)路徑>" --output "<暫存\reply1.txt>"
+python "<本技能目錄>/generate_opinion.py" extract --input "<核復(2)路徑>" --output "<暫存\reply2.txt>"
 ```
 
-暫存目錄建議 `C:\Users\ymguan\AppData\Local\Temp\opencode\`。若僅一份核復，只跑一次即可。
+暫存目錄建議 `<本機暫存目錄>/`。若僅一份核復，只跑一次即可。
 
 若為 .doc 舊格式，先以 Word 另存 .docx 或使用 pywin32 轉檔後再擷取。
 
@@ -119,7 +119,7 @@ python "C:\Users\ymguan\.config\opencode\skills\final-accounts-audit-opinion\gen
 
 ### Step 6：撰寫 content.json 並產出 WORD
 
-依下列結構撰寫暫存檔 `C:\Users\ymguan\AppData\Local\Temp\opencode\opinion_content.json`：
+依下列結構撰寫暫存檔 `<本機暫存目錄>/opinion_content.json`：
 
 ```json
 {
@@ -136,7 +136,7 @@ python "C:\Users\ymguan\.config\opencode\skills\final-accounts-audit-opinion\gen
 執行：
 
 ```powershell
-python "C:\Users\ymguan\.config\opencode\skills\final-accounts-audit-opinion\generate_opinion.py" build --content "C:\Users\ymguan\AppData\Local\Temp\opencode\opinion_content.json" --output "<輸出 docx 路徑>"
+python "<本技能目錄>/generate_opinion.py" build --content "<本機暫存目錄>/opinion_content.json" --output "<輸出 docx 路徑>"
 ```
 
 預設輸出檔名：`總決算審核意見_重要審核意見.docx`。
@@ -175,3 +175,6 @@ python "C:\Users\ymguan\.config\opencode\skills\final-accounts-audit-opinion\gen
 2. 僅支援 .docx 讀取；.doc 需先轉檔
 3. content.json 請以 write 工具寫入，確保 UTF-8 編碼
 4. 產出後可開啟 Word 核對格式
+
+## 共用功能
+掃描件委派 ocr-scanned-files；法規網址使用 Vault/get_pcode.py。保留各次核復、來源、案件與機關識別；新稿不自動歸入已核定案例。DOC 舊格式先用核准工具轉為 DOCX，原檔保留。
