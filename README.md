@@ -5,6 +5,8 @@
 > 更新日期: 2026-11-30
 > 技能總數: 35 個（含第二大腦 2.0）
 
+> **完整安裝包預設規則（適用 ZIP 下載、git clone 及 Agent 批次安裝）：審計第二大腦一律優先且只啟用 2.0（`audit-secondbrain-2-0`）。** 舊版 `audit-secondbrain` 留在原始倉庫，供歷史相容及參考文件／腳本使用，不列入全新安裝的啟用清單；其他技能照常安裝。既有使用者先用 2.0 檢查並增量升級，驗證成功後才在使用者授權下停用舊版入口，保留原 Vault、設定、腳本及必要 MCP 備援。不得重複安裝或重建資料庫。
+
 ## 技能總覽
 
 | 類別 | 技能 | 功能 |
@@ -14,8 +16,8 @@
 | 審計專業 | lvrlandmoigov | 內政部不動產實價登錄查詢 |
 | 審計專業 | pcic-export | 公共工程雲端服務網標案資料匯出（支援 `--yilan` 參數宜蘭縣匯出） |
 | 審計專業 | qgisskill | QGIS 地圖自動化（宜蘭縣地政資料系統） |
-| 審計專業 | audit-secondbrain | 審計第二大腦 Obsidian 知識管理系統（安裝、批次轉換、知識重整） |
-| 審計專業 | [audit-secondbrain-2-0](skills/audit-secondbrain-2-0/SKILL.md) | 審計第二大腦 2.0：官方 Obsidian Skills／CLI、增量升級及修復（舊版保留） |
+| 審計專業 | audit-secondbrain（舊版，預設不啟用） | 審計第二大腦 Obsidian 知識管理系統（歷史相容及參考） |
+| 審計專業 | [audit-secondbrain-2-0](skills/audit-secondbrain-2-0/SKILL.md) | 審計第二大腦 2.0：官方 Obsidian Skills／CLI、增量升級及修復（整包預設唯一啟用版） |
 | 審計專業 | audit-investigation-plan | 生成調查計畫（11 章節＋法規連結＋調閱清單＋缺失問卷） |
 | 審計專業 | audit-working-paper | 生成工作底稿／查核意見（四階段結構、金額與罰則取捨、總數明細表及表號引用） |
 | 審計專業 | ezbid-bidders | ezbid.tw 投標廠商資料抓取（下載各標案投標廠商名單） |
@@ -54,7 +56,7 @@
 
 ## 審計第二大腦 2.0（2026-11-30 新增）
 
-新版：[audit-secondbrain-2-0](skills/audit-secondbrain-2-0/SKILL.md)；舊版：[audit-secondbrain](skills/audit-secondbrain/SKILL.md) 保留不變。新版為明確觸發的獨立 Agent Skill，不會自動覆蓋既有安裝。
+新版：[audit-secondbrain-2-0](skills/audit-secondbrain-2-0/SKILL.md)；舊版：[audit-secondbrain](skills/audit-secondbrain/SKILL.md) 保留不變。2.0 是整套技能安裝包的預設且唯一啟用的第二大腦版本；舊版僅供相容及參考，不會自動覆蓋既有安裝。
 
 | 項目 | 舊版 | 2.0 |
 |---|---|---|
@@ -67,7 +69,7 @@
 
 ### 安裝與升級
 
-1. 依本倉庫既有 OpenCode 安裝方式，把 `skills/audit-secondbrain-2-0/` 同步至宿主技能目錄；保留舊技能及參考腳本。
+1. 依本倉庫既有 OpenCode 安裝方式，把 `skills/audit-secondbrain-2-0/` 同步至宿主技能目錄；保留下載的原始倉庫及舊版參考腳本（勿將舊版 SKILL.md 同時啟用；既有使用者須在新版驗證後才停用舊入口）。
 2. 新使用者輸入「審計第二大腦 2.0 安裝」；既有使用者輸入「審計第二大腦 2.0 更新」。新版先檢查本機、Vault 及官方技能，再提出必要差異，遵循權限及機關資安規範。
 3. 其他指令：「審計第二大腦 2.0 檢查」、「審計第二大腦 2.0 修復」、「審計第二大腦 2.0 版本」。原有 `/資料處理`、調查計畫、工作底稿與知識重整規則維持。
 
@@ -751,13 +753,21 @@ fetch_bidders.py 啟動
 
 ## 安裝方式
 
-將 skills 目錄下的技能複製到 opencode 配置目錄：
+
+### 完整安裝包的版本選擇（必讀）
+
+- 全新安裝：安裝其他所有所需技能時，只將 `skills/audit-secondbrain-2-0/` 註冊至 OpenCode 的技能搜尋目錄；排除 `skills/audit-secondbrain/` 作為可觸發技能。保留原始下載目錄供 2.0 查閱舊規則、參考文件與腳本；不要刪除舊版 GitHub 資料夾。
+- 既有安裝：先同步 2.0，執行「審計第二大腦 2.0 更新」，成功驗證後，經使用者授權將舊版入口移出技能搜尋範圍或以宿主權限停用；失敗則保留舊版可用。禁止覆蓋原有 Vault、重複安裝依賴或重複建立排程。
+- AI Agent 依 README 安裝整包時必須按本規則篩選，不得無差別複製所有技能或執行舊版 mcpvault 強制安裝流程。舊版必要參考檔案仍可供 2.0 讀取；其他相依技能的舊 MCP 呼叫須先驗證相容性。
+- 下載 ZIP 或 clone 只取得檔案，並不會自動執行安裝。本規則適用人工及 Agent 安裝；未驗證獨立安裝包腳本，不宣稱下載即已啟用。
+
+將需要啟用的 skills 目錄下技能複製到 opencode 配置目錄（整包安裝依上列規則排除舊版第二大腦）：
 
 ```bash
 %USERPROFILE%\.config\opencode\skills\{技能名稱}\SKILL.md
 ```
 
-或於 `opencode.json` 設定技能庫路徑（全域通用）：
+或於 `opencode.json` 設定已篩選的技能庫路徑（全域通用；若指向含舊版的完整原始倉庫，須依下列權限設定停用舊版入口）：
 
 ```json
 "skills": {
@@ -776,7 +786,8 @@ fetch_bidders.py 啟動
     "pcic-export": "allow",
     "qgisskill": "allow",
     "gis3d-development-impact": "allow",
-    "audit-secondbrain": "allow",
+    "audit-secondbrain": "deny",
+    "audit-secondbrain-2-0": "allow",
     "ezbid-bidders": "allow",
     "audit-report-builder": "allow",
     "gov-intelligence": "allow",
