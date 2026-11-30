@@ -3,20 +3,20 @@
 審計輔助用技能倉庫 — 集合 opencode 技能，協助審計人員快速查詢政府採購資料及產出審計文件。
 
 > 更新日期: 2026-11-30
-> 技能總數: 35 個（含第二大腦 2.0）
+> 技能總數: 36 個（目前目錄，含相容入口 twgovsearch）
 
-> **完整安裝包預設規則（適用 ZIP 下載、git clone 及 Agent 批次安裝）：審計第二大腦一律優先且只啟用 2.0（`audit-secondbrain-2-0`）。** 舊版 `audit-secondbrain` 留在原始倉庫，供歷史相容及參考文件／腳本使用，不列入全新安裝的啟用清單；其他技能照常安裝。既有使用者先用 2.0 檢查並增量升級，驗證成功後才在使用者授權下停用舊版入口，保留原 Vault、設定、腳本及必要 MCP 備援。不得重複安裝或重建資料庫。
+> **完整安裝包：審計第二大腦只保留 `audit-secondbrain-2-0`（2.1 規格，仍稱 2.0 技能）。** 舊版已由目前分支移除，Git 歷史可回復；既有使用者先備份、增量更新並驗證後，再移出本機舊入口，保留原 Vault、設定及必要備援。其他技能獨立使用。
 
 ## 技能總覽
 
 | 類別 | 技能 | 功能 |
 |------|------|------|
+| 審計專業 | twgovsearch | 政府資料搜尋相容入口，按需委派專用技能 |
 | 審計專業 | pccsearch | 政府電子採購網標案查詢 |
 | 審計專業 | fjudsearch | 司法院裁判書查詢 |
 | 審計專業 | lvrlandmoigov | 內政部不動產實價登錄查詢 |
 | 審計專業 | pcic-export | 公共工程雲端服務網標案資料匯出（支援 `--yilan` 參數宜蘭縣匯出） |
 | 審計專業 | qgisskill | QGIS 地圖自動化（宜蘭縣地政資料系統） |
-| 審計專業 | audit-secondbrain（舊版，預設不啟用） | 審計第二大腦 Obsidian 知識管理系統（歷史相容及參考） |
 | 審計專業 | [audit-secondbrain-2-0](skills/audit-secondbrain-2-0/SKILL.md) | 審計第二大腦 2.0：官方 Obsidian Skills／CLI、增量升級及修復（整包預設唯一啟用版） |
 | 審計專業 | audit-investigation-plan | 生成調查計畫（11 章節＋法規連結＋調閱清單＋缺失問卷） |
 | 審計專業 | audit-working-paper | 生成工作底稿／查核意見（四階段結構、金額與罰則取捨、總數明細表及表號引用） |
@@ -56,7 +56,7 @@
 
 ## 審計第二大腦 2.0（2026-11-30 新增）
 
-新版：[audit-secondbrain-2-0](skills/audit-secondbrain-2-0/SKILL.md)；舊版：[audit-secondbrain](skills/audit-secondbrain/SKILL.md) 保留不變。2.0 是整套技能安裝包的預設且唯一啟用的第二大腦版本；舊版僅供相容及參考，不會自動覆蓋既有安裝。
+唯一新版：[audit-secondbrain-2-0](skills/audit-secondbrain-2-0/SKILL.md)。舊版已從目前分支刪除。
 
 | 項目 | 舊版 | 2.0 |
 |---|---|---|
@@ -68,7 +68,21 @@
 官方來源：[obsidian-skills](https://github.com/obsidianmd/obsidian-skills)、[CLI 文件](https://help.obsidian.md/cli)。Skills 是操作指引，不是 MCP Server。
 
 
-**2.0.1 功能完整化及精簡（2026-11-30）**：[新版 README](skills/audit-secondbrain-2-0/README.md)｜[新舊功能逐項對照](skills/audit-secondbrain-2-0/references/parity.md)。保留人員資料、標準目錄、三模板、CLAUDE.md 相容及 AGENTS.md、PCode、Web Clipper、每週重整、批次／單檔轉換、四層分類、去重清冊及意見索引；按需載入，不必讀舊版完整指南。既有環境及資料不重建。實機測試仍待執行，不能以靜態對照代替驗收。
+**2.1 功能完整化及精簡（2026-11-30）**：[新版 README](skills/audit-secondbrain-2-0/README.md)｜[新舊功能逐項對照](skills/audit-secondbrain-2-0/references/parity.md)。保留人員資料、標準目錄、三模板、CLAUDE.md 相容及 AGENTS.md、PCode、Web Clipper、每週重整、批次／單檔轉換、四層分類、去重清冊及意見索引；按需載入，不必讀舊版完整指南。既有環境及資料不重建。實機測試仍待執行，不能以靜態對照代替驗收。
+
+
+## 審計全生命週期整合（2.1 規格）
+[審計白名單及唯一職責](skills/audit-secondbrain-2-0/references/routing.md)。第二大腦僅管理審計知識及按需調度；Blender、簡報、影音、圖像動畫、遊戲、寵物、語音助理、通用開發均獨立；GIS 僅匯入經授權成果。歷史意見分類／提取／去重／索引由第二大腦唯一維護。PCode 與採購決標查詢分流，OCR 共用。
+
+| 功能 | 入口 |
+|---|---|
+| 知識管理 | [audit-secondbrain-2-0](skills/audit-secondbrain-2-0/SKILL.md) |
+| 調查報告、審核通知草稿及核復 | [audit-report-builder](skills/audit-report-builder/SKILL.md) |
+| 總決算審核意見 | [final-accounts-audit-opinion](skills/final-accounts-audit-opinion/SKILL.md) |
+| 採購申訴判斷書簽文 | [audit-judgment-draft](skills/audit-judgment-draft/SKILL.md) |
+| 共用 OCR | [ocr-scanned-files](skills/ocr-scanned-files/SKILL.md) |
+
+正式審核通知需機關核定範本；目前提供一般 Word 草稿及核復規則，不自動發文。Windows 安裝、升級、OCR、PCode、Word 及機關範本仍需實機驗收。
 
 ### 安裝與升級
 
@@ -76,7 +90,7 @@
 2. 新使用者輸入「審計第二大腦 2.0 安裝」；既有使用者輸入「審計第二大腦 2.0 更新」。新版先檢查本機、Vault 及官方技能，再提出必要差異，遵循權限及機關資安規範。
 3. 其他指令：「審計第二大腦 2.0 檢查」、「審計第二大腦 2.0 修復」、「審計第二大腦 2.0 版本」。原有 `/資料處理`、調查計畫、工作底稿與知識重整規則維持。
 
-**目前狀態：** 2.0.1 已提供精簡主指令、個人化建置、完整審計業務規則、功能對照及 PCode 腳本；尚未完成 Windows 本機端到端測試或獨立自動安裝腳本。安裝/啟用 CLI 可能需使用者授權；不宣稱已通過驗收。GitHub 更新不會自動同步到既有使用者電腦。非公開審計資料不得傳往未核准服務。
+**目前狀態：** 2.1 已提供精簡主指令、個人化建置、完整審計業務規則、功能對照及 PCode 腳本；尚未完成 Windows 本機端到端測試或獨立自動安裝腳本。安裝/啟用 CLI 可能需使用者授權；不宣稱已通過驗收。GitHub 更新不會自動同步到既有使用者電腦。非公開審計資料不得傳往未核准服務。
 
 
 ## 技能分類
@@ -86,7 +100,7 @@
 | 政府採購/標案 | pccsearch、pcic-export、ezbid-bidders |
 | 司法/判決 | fjudsearch |
 | 不動產/地政 | lvrlandmoigov、qgisskill、gis3d-development-impact |
-| 審計作業 | audit-secondbrain、audit-secondbrain-2-0、audit-investigation-plan、audit-working-paper、audit-report-builder、audit-judgment-draft、audit-info-publish、final-accounts-audit-opinion |
+| 審計作業 | audit-secondbrain-2-0、audit-investigation-plan、audit-working-paper、audit-report-builder、audit-judgment-draft、audit-info-publish、final-accounts-audit-opinion |
 | 情資分析 | gov-intelligence |
 | GIS/3D | gis3d-development-impact、qgisskill、3d-builder、blandercustomize |
 | 影片/3D/簡報/遊戲 | 見下方分類說明 |
@@ -212,21 +226,18 @@ python run_export.py --export-dir DIR # 指定匯出目錄
 
 ---
 
-### 6. 審計第二大腦三技能（audit-secondbrain／audit-investigation-plan／audit-working-paper）
+### 6. 審計第二大腦與專業技能（2.0）
 
-115/11/08 起將原 `audit-secondbrain` 拆分為 3 個技能，各自可獨立載入，避免一次讀入 1,286 行指南：
+新版採按需分流，避免一次讀入全部規則。
 
 | 技能 | 用途 | 觸發詞 |
 |---|---|---|
-| `audit-secondbrain` | 安裝設定、批次轉換與分類（`/資料處理`）、查核意見四層歸檔、每週知識重整 | 「第二大腦」「知識重整」「/資料處理」 |
 | `audit-investigation-plan` | 調查計畫 11 章節＋相關法規連結＋調閱資料清單＋缺失評估問卷（MD＋WORD） | 「生成調查計畫」 |
 | `audit-working-paper` | 工作底稿／查核意見四階段結構；含金額認定、罰則取捨、查核事實總數明細表（表號、項次引用）、無異常摘要及交稿檢核 | 「生成工作底稿」「查核意見」 |
 
-**安裝指南**：`skills/audit-secondbrain/references/setup-guide.md`（15 個階段完整操作與進階設定）
 
 **工作底稿生成原則**：`docs/working-paper-principle.md`（含 1150826 三者呼應、1151108 金額取捨修訂）
 
-**開工自動同步**：`skills/audit-secondbrain/審計第二大腦開工自動同步技能.md` — 開工／收工自動同步、Git 備份、OCR 轉換、MCP Vault 查詢與知識庫歸檔
 
 ---
 
@@ -759,9 +770,9 @@ fetch_bidders.py 啟動
 
 ### 完整安裝包的版本選擇（必讀）
 
-- 全新安裝：安裝其他所有所需技能時，只將 `skills/audit-secondbrain-2-0/` 註冊至 OpenCode 的技能搜尋目錄；排除 `skills/audit-secondbrain/` 作為可觸發技能。2.0.1 已內建分流參考文件與 PCode 工具；須完整複製 2.0 資料夾（含 references、scripts），不必載入舊版完整指南。保留舊版 GitHub 資料夾。
+- 全新安裝：複製完整 `skills/audit-secondbrain-2-0/`（含 references、scripts）；依任務安裝其他專用技能，舊版已不在目前分支。
 - 既有安裝：先同步 2.0，執行「審計第二大腦 2.0 更新」，成功驗證後，經使用者授權將舊版入口移出技能搜尋範圍或以宿主權限停用；失敗則保留舊版可用。禁止覆蓋原有 Vault、重複安裝依賴或重複建立排程。
-- AI Agent 依 README 安裝整包時必須按本規則篩選，不得無差別複製所有技能或執行舊版 mcpvault 強制安裝流程。舊版必要參考檔案仍可供 2.0 讀取；其他相依技能的舊 MCP 呼叫須先驗證相容性。
+- AI Agent 依 README 安裝整包時必須按本規則篩選，不得無差別複製所有技能或執行舊版 mcpvault 強制安裝流程。新版不依賴舊版檔案；其他相依技能的舊 MCP 呼叫須先驗證相容性。
 - 下載 ZIP 或 clone 只取得檔案，並不會自動執行安裝。本規則適用人工及 Agent 安裝；未驗證獨立安裝包腳本，不宣稱下載即已啟用。
 
 將需要啟用的 skills 目錄下技能複製到 opencode 配置目錄（整包安裝依上列規則排除舊版第二大腦）：
@@ -770,7 +781,7 @@ fetch_bidders.py 啟動
 %USERPROFILE%\.config\opencode\skills\{技能名稱}\SKILL.md
 ```
 
-或於 `opencode.json` 設定已篩選的技能庫路徑（全域通用；若指向含舊版的完整原始倉庫，須依下列權限設定停用舊版入口）：
+或於 `opencode.json` 設定已篩選的技能庫路徑（全域通用；既有本機舊版先完成遷移驗證再停用）：
 
 ```json
 "skills": {
@@ -789,7 +800,6 @@ fetch_bidders.py 啟動
     "pcic-export": "allow",
     "qgisskill": "allow",
     "gis3d-development-impact": "allow",
-    "audit-secondbrain": "deny",
     "audit-secondbrain-2-0": "allow",
     "ezbid-bidders": "allow",
     "audit-report-builder": "allow",
