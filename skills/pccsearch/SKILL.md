@@ -1,6 +1,6 @@
 ---
 name: pccsearch
-description: 政府電子採購網（PCC）標案查詢 — 說「搜標案」「查標案」「pccsearch」「政府採購」時載入
+description: 政府電子採購網（PCC）標案查詢 — 說「搜標案」「查標案」「pccsearch」「查決標公告」時載入；法規條文查詢不觸發
 ---
 
 # 政府電子採購網（PCC）標案查詢
@@ -65,61 +65,5 @@ playwright_browser_navigate "https://bid.twincn.com/lm.aspx?q={URL編碼後的�
 
 ---
 
-# 投標廠商資料抓取（ezbid.tw）
-
-## 功能說明
-從 ezbid.tw 抓取各標案的投標廠商列表，並存入資料庫。
-
-## 使用方式
-
-### 方法一：使用 Playwright 抓取
-
-```python
-# 導入腳本
-from fetch_bidders_from_ezbid import fetch_tender_bidders_from_ezbid
-
-# 抓取特定標案的投標廠商
-bidders = fetch_tender_bidders_from_ezbid(page, agency_code="3.76.42.54", tender_id="TA1080521")
-```
-
-### 方法二：執行批次抓取腳本
-
-```bash
-python fetch_bidders_from_ezbid.py
-```
-
-腳本會：
-1. 從資料庫取得所有宜蘭縣標案
-2. 逐一從 ezbid.tw 抓取投標廠商列表
-3. 將資料存入 `投標廠商` 資料表
-
-## 資料庫欄位
-
-投標廠商資料表欄位：
-| 欄位名稱 | 說明 |
-|---------|------|
-| 標案案號 | 標案編號 |
-| 機關代碼 | 機關統一編碼 |
-| 機關名稱 | 機關名稱 |
-| 標案名稱 | 標案名稱 |
-| 廠商名稱 | 投標廠商名稱 |
-| 是否得標 | 是/否 |
-| 投標金額 | 投標金額 |
-| 價差 | 與底價或預算價差 |
-
-## 注意事項
-- ezbid.tw 資料來源為政府電子採購網，資料完整度較高
-- 建議使用 Playwright 而非 requests，因頁面需要 JavaScript 渲染
-- 每次請求間隔 1 秒，避免過度請求
-
-## 應用範例
-```
-# 查詢廠商所有標案
-webfetch "https://pcc.mlwmlw.org/merchants/統編"
-
-# 查詢特定類型採購
-websearch "道路養護 決標 宜蘭縣 114年"
-
-# 比價分析
-websearch "{標案編號} 決標公告 金額"
-```
+## 大範圍標案篩選（整合 twgovsearch）
+經核實的公開第三方 ezbid.tw 搜尋支援關鍵字、機關、WORK/SERV/PPTY、預算 huge/large/medium 與 page 分頁；依當前頁面實測參數，按條件查詢、去重及交叉驗證。詳情頁以機關代碼＋案號辨識，不把第三方延遲資料當即時官方證據。完整投標名單及批次資料庫委派 ezbid-bidders。統編、廠商舊名及地址異動交叉確認；CSV 供 Excel 使用 UTF-8 BOM。不得繞過登入或存取控制。政府採購法條文查詢交共用法規工具，不啟動標案搜尋。
