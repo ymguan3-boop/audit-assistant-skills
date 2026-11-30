@@ -2,8 +2,8 @@
 
 審計輔助用技能倉庫 — 集合 opencode 技能，協助審計人員快速查詢政府採購資料及產出審計文件。
 
-> 更新日期: 2026-11-07
-> 技能總數: 34 個
+> 更新日期: 2026-11-30
+> 技能總數: 35 個（含第二大腦 2.0）
 
 ## 技能總覽
 
@@ -15,6 +15,7 @@
 | 審計專業 | pcic-export | 公共工程雲端服務網標案資料匯出（支援 `--yilan` 參數宜蘭縣匯出） |
 | 審計專業 | qgisskill | QGIS 地圖自動化（宜蘭縣地政資料系統） |
 | 審計專業 | audit-secondbrain | 審計第二大腦 Obsidian 知識管理系統（安裝、批次轉換、知識重整） |
+| 審計專業 | [audit-secondbrain-2-0](skills/audit-secondbrain-2-0/SKILL.md) | 審計第二大腦 2.0：官方 Obsidian Skills／CLI、增量升級及修復（舊版保留） |
 | 審計專業 | audit-investigation-plan | 生成調查計畫（11 章節＋法規連結＋調閱清單＋缺失問卷） |
 | 審計專業 | audit-working-paper | 生成工作底稿／查核意見（四階段結構、金額與罰則取捨、總數明細表及表號引用） |
 | 審計專業 | ezbid-bidders | ezbid.tw 投標廠商資料抓取（下載各標案投標廠商名單） |
@@ -51,6 +52,28 @@
 
 ---
 
+## 審計第二大腦 2.0（2026-11-30 新增）
+
+新版：[audit-secondbrain-2-0](skills/audit-secondbrain-2-0/SKILL.md)；舊版：[audit-secondbrain](skills/audit-secondbrain/SKILL.md) 保留不變。新版為明確觸發的獨立 Agent Skill，不會自動覆蓋既有安裝。
+
+| 項目 | 舊版 | 2.0 |
+|---|---|---|
+| Obsidian 操作 | mcpvault MCP | 官方 Skills + CLI 優先；授權本機檔案及舊 MCP 備援 |
+| 安裝 | 舊版流程 | 先偵測；缺少才安裝、必要才更新 |
+| 既有 Vault | 原有資料結構 | 保留原路徑、筆記、附件、分類、索引與個人設定 |
+| 驗證 | MCP 連線檢查 | 實際讀寫、相容性及重複執行測試 |
+
+官方來源：[obsidian-skills](https://github.com/obsidianmd/obsidian-skills)、[CLI 文件](https://help.obsidian.md/cli)。Skills 是操作指引，不是 MCP Server。
+
+### 安裝與升級
+
+1. 依本倉庫既有 OpenCode 安裝方式，把 `skills/audit-secondbrain-2-0/` 同步至宿主技能目錄；保留舊技能及參考腳本。
+2. 新使用者輸入「審計第二大腦 2.0 安裝」；既有使用者輸入「審計第二大腦 2.0 更新」。新版先檢查本機、Vault 及官方技能，再提出必要差異，遵循權限及機關資安規範。
+3. 其他指令：「審計第二大腦 2.0 檢查」、「審計第二大腦 2.0 修復」、「審計第二大腦 2.0 版本」。原有 `/資料處理`、調查計畫、工作底稿與知識重整規則維持。
+
+**目前狀態：** 2.0 已提供 SKILL.md 指令規範，尚未完成 Windows 本機端到端測試或獨立自動安裝腳本。安裝/啟用 CLI 可能需使用者授權；不宣稱已通過驗收。GitHub 更新不會自動同步到既有使用者電腦。非公開審計資料不得傳往未核准服務。
+
+
 ## 技能分類
 
 | 分類 | 技能 |
@@ -58,7 +81,7 @@
 | 政府採購/標案 | pccsearch、pcic-export、ezbid-bidders |
 | 司法/判決 | fjudsearch |
 | 不動產/地政 | lvrlandmoigov、qgisskill、gis3d-development-impact |
-| 審計作業 | audit-secondbrain、audit-investigation-plan、audit-working-paper、audit-report-builder、audit-judgment-draft、audit-info-publish、final-accounts-audit-opinion |
+| 審計作業 | audit-secondbrain、audit-secondbrain-2-0、audit-investigation-plan、audit-working-paper、audit-report-builder、audit-judgment-draft、audit-info-publish、final-accounts-audit-opinion |
 | 情資分析 | gov-intelligence |
 | GIS/3D | gis3d-development-impact、qgisskill、3d-builder、blandercustomize |
 | 影片/3D/簡報/遊戲 | 見下方分類說明 |
