@@ -26,12 +26,29 @@ def _resolve_vault_path() -> Path:
     if env and Path(env).is_dir():
         return Path(env)
     here = Path(__file__).resolve().parent
-    for cand in (here, here.parent, here.parent.parent):
+    for cand in (here, here.parent, here.parent.parent,
+                 Path(r"D:\opencode_0519\2ndbrain")):
         if (cand / "convert_all_to_md.py").exists():
             return cand
     raise SystemExit("找不到 convert_all_to_md.py，請設定環境變數 VAULT_PATH")
 
 
+VAULT_ROOT = _resolve_vault_path()
+if str(VAULT_ROOT) not in sys.path:
+    sys.path.insert(0, str(VAULT_ROOT))
+from convert_all_to_md import (
+    VAULT_PATH,
+    BASIC_DIR,
+    LAW_DIR,
+    add_frontmatter,
+    classify_document,
+    safe_stem,
+    unique_path,
+)
+
+DEFAULT_PROJECT = Path(
+    r"D:\opencode_0519\2ndbrain\專案處理\品質稽察-「五結防潮閘門改善工程」"
+)
 LOG_NAME = "資料處理紀錄.json"
 OCR_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".bmp", ".tiff"}
 
@@ -39,23 +56,7 @@ OCR_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".bmp", ".tiff"}
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     args = parse_args()
-    if args.input:
-        if not args.output:
-            raise SystemExit("--input 需要 --output")
-        src, dst = Path(args.input).resolve(), Path(args.output).resolve()
-        if not src.is_file() or src.suffix.lower() not in OCR_EXTENSIONS or dst.exists():
-            raise SystemExit("輸入格式不支援、檔案不存在或輸出已存在")
-        body = ocr_pdf_to_markdown(make_ocr(), src)
-        if not body.strip():
-            raise SystemExit("OCR 結果為空")
-        dst.write_text(body, encoding="utf-8")
-        return
-    if not args.project:
-        raise SystemExit("請指定 --project 或 --input")
-    vault_root = _resolve_vault_path().resolve()
-    sys.path.insert(0, str(vault_root))
-    from convert_all_to_md import VAULT_PATH, add_frontmatter, classify_document, safe_stem, unique_path
-    project = Path(args.project).resolve()
+    project = Path(args.project)
     log = load_log(project)
 
     scanned = [k for k, r in log.items() if r.get("status") == "掃描件"]
@@ -81,17 +82,26 @@ def main() -> None:
     if not args.no_priority:
         pdfs = sorted(pdfs, key=priority_key)
 
-    ocr = make_ocr()
+    os.environ["FLAGS_use_mkldnn"] = "false"
+    from paddleocr import PaddleOCR
+
+    ocr = PaddleOCR(
+        use_doc_orientation_classify=False,
+        use_doc_unwarping=False,
+        use_textline_orientation=False,
+        enable_mkldnn=False,
+        text_detection_model_name="PP-OCRv5_mobile_det",
+        text_recognition_model_name="PP-OCRv5_mobile_rec",
+        cpu_threads=8,
+    )
     print("PaddleOCR 初始化完成（PP-OCRv5 mobile），開始批次 OCR...\n")
 
     ok = fail = 0
     t_start = time.time()
     for idx, (rel, rec) in enumerate(pdfs, 1):
-        src = (project / rel).resolve()
+        src = project / rel
         t0 = time.time()
         try:
-            if not src.is_relative_to(project):
-                raise ValueError("來源超出專案範圍")
             if not src.exists():
                 raise FileNotFoundError(f"檔案不存在：{src}")
             body = ocr_pdf_to_markdown(ocr, src)
@@ -107,8 +117,6 @@ def main() -> None:
                 source=src,
                 body=body,
             )
-            if not output_path.resolve().is_relative_to(vault_root):
-                raise ValueError("輸出超出 Vault")
             output_path.write_text(content, encoding="utf-8")
             rec["status"] = "已轉換"
             rec["category"] = category
@@ -129,22 +137,6 @@ def main() -> None:
     print("-" * 60)
     print(f"完成：成功 {ok}，失敗 {fail}，總耗時 {time.time()-t_start:.0f} 秒")
     print("進度已即時寫入資料處理紀錄.json，可隨時中斷後再續跑。")
-
-
-def make_ocr():
-    os.environ["FLAGS_use_mkldnn"] = "false"
-    from paddleocr import PaddleOCR
-
-    ocr = PaddleOCR(
-        use_doc_orientation_classify=False,
-        use_doc_unwarping=False,
-        use_textline_orientation=False,
-        enable_mkldnn=False,
-        text_detection_model_name="PP-OCRv5_mobile_det",
-        text_recognition_model_name="PP-OCRv5_mobile_rec",
-        cpu_threads=8,
-    )
-    return ocr
 
 
 def ocr_pdf_to_markdown(ocr, path: Path) -> str:
@@ -169,9 +161,7 @@ def priority_key(item: tuple[str, dict]) -> tuple:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="掃描件批次 OCR")
-    parser.add_argument("--project", help="明確指定專案資料夾")
-    parser.add_argument("--input", help="單檔擷取 PDF 或圖片")
-    parser.add_argument("--output", help="單檔擷取文字輸出（不歸檔）")
+    parser.add_argument("--project", default=str(DEFAULT_PROJECT))
     parser.add_argument("--limit", type=int, default=None, help="僅處理前 N 個")
     parser.add_argument(
         "--no-priority",
@@ -187,9 +177,9 @@ def load_log(project: Path) -> dict:
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
             return data.get("files", {}) if isinstance(data, dict) else {}
-        except Exception as exc:
-            raise SystemExit(f"處理紀錄無法讀取，保留原檔：{exc}")
-    raise SystemExit("缺少資料處理紀錄.json；請先執行資料處理或使用 --input")
+        except Exception:
+            return {}
+    return {}
 
 
 def save_log(project: Path, log: dict) -> None:

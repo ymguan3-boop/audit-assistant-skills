@@ -6,7 +6,7 @@ description: 生成調查計畫 — 依使用者提供之調查主題，產出11
 # 生成調查計畫
 
 > 本章節格式源自 vault `CLAUDE.md`「調查計畫生成規則」及「生成後續作業」。
-> **先備條件**：使用已驗證第二大腦 2.0 Vault 的 CLAUDE.md、get_pcode.py 及目錄；未安裝時使用明確來源完成可用部分，法規仍須實際驗證。
+> **先備條件**：已完成 `audit-secondbrain` 安裝，vault 內有 `CLAUDE.md`、`get_pcode.py` 及對應目錄結構。
 
 ## 壹、工作流程
 

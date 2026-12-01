@@ -24,8 +24,28 @@ description: 採購申訴審議判斷書簽文撰寫 — 使用者提供判斷�
 若使用者未提供，可至以下位置搜尋：
 - `\\192.168.209.100\11__第三課\29.審議判斷書\` 目錄下搜尋
 
-### Step 2：擷取 PDF 內容
-先讀取文字層，無文字或不足時委派 ocr-scanned-files 單檔擷取模式，或既有已驗證 Tesseract 備援；輸出本機暫存文字。逐頁對照原文，原文不清標註，不自行補字。
+### Step 2：OCR讀取PDF內容
+
+```python
+python -c "
+import sys, io
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+from pdf2image import convert_from_path
+import pytesseract
+pytesseract.pytesseract.tesseract_cmd = r'C:\Program Files\Tesseract-OCR\tesseract.exe'
+images = convert_from_path(r'<PDF路徑>', dpi=300)
+text = ''
+for i, img in enumerate(images):
+    text += f'=== 第{i+1}頁 ===\n'
+    text += pytesseract.image_to_string(img, lang='chi_tra+eng')
+    text += '\n'
+with open(r'C:\Users\ymguan\AppData\Local\Temp\opencode\judgment_ocr.txt', 'w', encoding='utf-8') as f:
+    f.write(text)
+print(f'Total pages: {len(images)}, chars: {len(text)}')
+"
+```
+
+若同目錄下有 `.di` 檔案（XML描述檔），一併讀取以取得來文字號、主旨等公文資訊。
 
 ### Step 3：分析判斷書內容
 
@@ -95,7 +115,7 @@ description: 採購申訴審議判斷書簽文撰寫 — 使用者提供判斷�
 ### Step 5：儲存檔案
 
 將簽辦公文儲存至使用者指定路徑，或預設路徑：
-- `<已確認 Vault>/資料庫建置及產出/採購申訴簽文/簽辦-<案號>-<採購案名>.md`
+- `D:\opencode_0519\2ndbrain\資料庫建置及產出\分析報告\簽辦-<案號>-<採購案名>.md`
 
 若同目錄下有 `1.來函及簽\1.簽.docx` 或其他參考簽檔，讀取其Description欄位作為格式參考。
 
@@ -199,7 +219,7 @@ description: 採購申訴審議判斷書簽文撰寫 — 使用者提供判斷�
 
 ## 注意事項
 
-1. OCR 依共用技能按需檢查現有引擎；不重複安裝。
+1. OCR需安裝 Tesseract（`C:\Program Files\Tesseract-OCR\tesseract.exe`）及 pdf2image、pytesseract
 2. OCR品質受掃描品質影響，文字可能有誤差，需人工校對
 3. 若PDF為文字版（非掃描），可嘗試直接讀取而免OCR
 4. `.di` 檔案為XML格式，可精確取得來文字號、主旨等資訊
