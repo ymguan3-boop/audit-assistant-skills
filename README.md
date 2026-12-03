@@ -26,7 +26,7 @@
 | 審計專業 | audit-info-publish | 重要政府審計資訊撰寫（分析主題資料、搜尋審計部官網類似案例、按格式撰寫發布稿） |
 | 審計專業 | audit-judgment-draft | 採購申訴審議判斷書簽文撰寫（OCR 判斷書 PDF、自動產出審計機關簽辦公文） |
 | 審計專業 | final-accounts-audit-opinion | 總決算審核意見自動生成（依調查報告及核復檔案產出重要審核意見 WORD 檔） |
-| 審計專業 | ocr-scanned-files | **其他技能** — 繁體中文掃描 OCR 轉換（PaddleOCR，掃描 PDF/圖片批次辨識並產出 Markdown，支援斷點續跑） |
+| 審計專業 | ocr-scanned-files | **其他技能** — 掃描 OCR 轉 Markdown；預設 Tesseract 雙工／複雜版面 MinerU，依賴缺少時按需安裝；PaddleOCR 僅相容備援 |
 | 審計專業 | slides-qr-remote | **其他技能** — 為 HTML 簡報加入 QR Code 手機遙控功能（聽眾以手機控制翻頁） |
 | 審計專業 | opencode-backup | **其他技能** — opencode 設定（含 MCP 伺服器）GitHub 備份 |
 | GIS/3D | gis3d-development-impact | GIS 3D 開發影響評估（免 API Key 公開 GIS 資料建立互動式 3D GIS 模型、生態/交通/水文/都市/環境/碳排分析） |
@@ -68,7 +68,7 @@
 官方來源：[obsidian-skills](https://github.com/obsidianmd/obsidian-skills)、[CLI 文件](https://help.obsidian.md/cli)。Skills 是操作指引，不是 MCP Server。
 
 
-**2.0.1 功能完整化及精簡（2026-11-30）**：[新版 README](skills/audit-secondbrain-2-0/README.md)｜[新舊功能逐項對照](skills/audit-secondbrain-2-0/references/parity.md)。保留人員資料、標準目錄、三模板、CLAUDE.md 相容及 AGENTS.md、PCode、Web Clipper、每週重整、批次／單檔轉換、四層分類、去重清冊及意見索引；按需載入，不必讀舊版完整指南。既有環境及資料不重建。實機測試仍待執行，不能以靜態對照代替驗收。
+**2.3 OCR 按需安裝與分流（2026-12-03）**：[新版 README](skills/audit-secondbrain-2-0/README.md)｜[新舊功能逐項對照](skills/audit-secondbrain-2-0/references/parity.md)。保留人員資料、標準目錄、三模板、CLAUDE.md 相容及 AGENTS.md、PCode、Web Clipper、每週重整、批次／單檔轉換、四層分類、去重清冊及意見索引；按需載入，不必讀舊版完整指南。既有環境及資料不重建。實機測試仍待執行，不能以靜態對照代替驗收。
 
 ### 安裝與升級
 
@@ -76,7 +76,7 @@
 2. 新使用者輸入「審計第二大腦 2.0 安裝」；既有使用者輸入「審計第二大腦 2.0 更新」。新版先檢查本機、Vault 及官方技能，再提出必要差異，遵循權限及機關資安規範。
 3. 其他指令：「審計第二大腦 2.0 檢查」、「審計第二大腦 2.0 修復」、「審計第二大腦 2.0 版本」。原有 `/資料處理`、調查計畫、工作底稿與知識重整規則維持。
 
-**目前狀態：** 2.0.1 已提供精簡主指令、個人化建置、完整審計業務規則、功能對照及 PCode 腳本；尚未完成 Windows 本機端到端測試或獨立自動安裝腳本。安裝/啟用 CLI 可能需使用者授權；不宣稱已通過驗收。GitHub 更新不會自動同步到既有使用者電腦。非公開審計資料不得傳往未核准服務。
+**目前狀態：** 2.3 已提供精簡主指令、個人化建置、完整審計業務規則、功能對照及 PCode 腳本；尚未完成 Windows 本機端到端驗收。OCR 引擎缺項時由 Agent 依參考流程按需下載、安裝及設定；repo 不附安裝器或模型。安裝/啟用 CLI 可能需使用者授權；不宣稱已通過整體端到端驗收。GitHub 更新不會自動同步到既有使用者電腦。非公開審計資料不得傳往未核准服務。
 
 
 ## 技能分類
@@ -360,32 +360,21 @@ python build_report.py --plan "調查計畫.docx" --workpapers "底稿1.docx" --
 
 ---
 
-### 13. ocr-scanned-files — 繁體中文掃描 OCR 轉換
+### 13. ocr-scanned-files — 掃描件 OCR 轉 Markdown
 
-使用 **PaddleOCR 3.7**（GitHub 評分最高開源多語言 OCR、82.1k 星、Apache-2.0），對無文字層之掃描 PDF/圖片批次辨識並產出 Markdown 檔。
+一般印刷文件預設用 Tesseract 雙工；表格密集、多欄或閱讀順序複雜時優先用本機 MinerU。缺少所需工具、語系或模型時，依技能 references/ocr-routing.md 從官方／可信來源自動協助下載、安裝、設定、驗證，通過後續跑。模型與執行檔留在本機，不上傳 GitHub，不將機關文件送到遠端 OCR。
 
 | 功能 | 說明 |
 |------|------|
-| 批次 OCR | 自動批次處理標記 `status=掃描` 的 PDF/圖片，進行 OCR |
-| 自動歸檔 | 依內容關鍵字歸檔至 `資料處理/1.基本資料分析` 或 `2.法規或函示` |
-| 斷點續跑 | 每次處理後即時寫入處理紀錄，若中斷重複執行可接續處理 |
-| 單檔容錯 | 自動跳過無法辨識的檔案，並提供錯誤訊息標記處理進度 |
-| 並行處理 | 支援 `subprocess.Popen` 多程序加速處理，同時處理多份掃描檔 |
-| 防毒檢測 | 技能內建「確認防毒軟體」流程（Trend Micro TSC64 軟體或 Defender 軟體可先執行掃描檢查） |
+| 批次 OCR | 處理 `status=掃描件` 的 PDF／圖片，依版面分流 Tesseract／MinerU |
+| 併行方式 | Tesseract 同時最多 2 工；MinerU 同時 1 工 |
+| 斷點續跑 | 每份完成後寫回處理紀錄，失敗項目保留並可重跑 |
+| MD 品管 | 保留 frontmatter、標題、表格與頁次；檢查頁面覆蓋、數字及欄列 |
+| Paddle 相容 | 舊 `ocr_scanned_files.py` 僅於使用者明確指定 PaddleOCR 時執行 |
 
-**常用指令**：在 opencode 中說「批次 OCR」「掃描件轉文字」「OCR 掃描」「ocr-scanned-files」
+**常用指令**：在 OpenCode 中說「批次 OCR」「掃描件轉文字」「OCR 掃描」「ocr-scanned-files」。
 
-**命令列**：
-```powershell
-python ocr_scanned_files.py                          # 全量掃描 OCR（斷點續跑）
-python ocr_scanned_files.py --project "指定資料夾"    # 指定專案
-python ocr_scanned_files.py --limit 2                # 僅處理前 2 頁（測試）
-```
-
-**技術備註**：PaddleOCR 3.7 + paddlepaddle 3.3；務必 **設定 `enable_mkldnn=False`**（避免 CPU oneDNN 處理錯誤 `ConvertPirAttribute2RuntimeAttribute not support`）；使用 PP-OCRv5 mobile 模型（每頁耗時 1~4 秒）；側寫簽名如識別度不足需人工確認
-
-**需求**：Python 3.10+、paddlepaddle、paddleocr 3.7+、`convert_all_to_md.py`（批次轉換）
-
+詳見 [`ocr-routing.md`](skills/ocr-scanned-files/references/ocr-routing.md)。PaddleOCR 舊腳本及其安裝依賴只作相容用途，不是預設引擎。
 ---
 
 ## 其他技能
@@ -759,7 +748,7 @@ fetch_bidders.py 啟動
 
 ### 完整安裝包的版本選擇（必讀）
 
-- 全新安裝：安裝其他所有所需技能時，只將 `skills/audit-secondbrain-2-0/` 註冊至 OpenCode 的技能搜尋目錄；排除 `skills/audit-secondbrain/` 作為可觸發技能。2.0.1 已內建分流參考文件與 PCode 工具；須完整複製 2.0 資料夾（含 references、scripts），不必載入舊版完整指南。保留舊版 GitHub 資料夾。
+- 全新安裝：安裝其他所有所需技能時，只將 `skills/audit-secondbrain-2-0/` 註冊至 OpenCode 的技能搜尋目錄；排除 `skills/audit-secondbrain/` 作為可觸發技能。2.3 已內建 OCR 按需安裝及分流規則與 PCode 工具；須完整複製 2.0 資料夾（含 references、scripts），不必載入舊版完整指南。保留舊版 GitHub 資料夾。
 - 既有安裝：先同步 2.0，執行「審計第二大腦 2.0 更新」，成功驗證後，經使用者授權將舊版入口移出技能搜尋範圍或以宿主權限停用；失敗則保留舊版可用。禁止覆蓋原有 Vault、重複安裝依賴或重複建立排程。
 - AI Agent 依 README 安裝整包時必須按本規則篩選，不得無差別複製所有技能或執行舊版 mcpvault 強制安裝流程。舊版必要參考檔案仍可供 2.0 讀取；其他相依技能的舊 MCP 呼叫須先驗證相容性。
 - 下載 ZIP 或 clone 只取得檔案，並不會自動執行安裝。本規則適用人工及 Agent 安裝；未驗證獨立安裝包腳本，不宣稱下載即已啟用。
