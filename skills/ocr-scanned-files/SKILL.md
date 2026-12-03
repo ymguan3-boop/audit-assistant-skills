@@ -5,28 +5,28 @@ description: 掃描件批次 OCR 轉 Markdown — 一般文件採 PaddleOCR 本�
 
 # 掃描件批次 OCR 轉 Markdown
 
-處理「資料處理紀錄.json」中 `status=掃描件` 的 PDF／圖片，輸出含 frontmatter 的 Markdown，更新處理紀錄並支援斷點續跑。先讀本技能目錄的 `references/ocr-routing.md`：一般掃描文件用本機 PaddleOCR；表格密集、多欄、圖文混排或閱讀順序複雜時用本機 MinerU Standard。按文件分流，不預設對同一份文件連續跑兩套引擎。
+處理「資料處理紀錄.json」中 `status=掃描件` 的 PDF／圖片，輸出含 frontmatter 的 Markdown，更新處理紀錄並支援斷點續跑。先讀本技能目錄的 `references/ocr-routing.md`：一般掃描文件用本機 PaddleOCR 最新相容繁中模型（安裝／更新技能時驗證 PP-OCRv6/chinese_cht）；表格密集、多欄、圖文混排或閱讀順序複雜時用本機 MinerU，依硬體選 Basic 或 Standard。按文件分流，不預設對同一份文件連續跑兩套引擎。
 
 ## 依賴自動準備
 
 僅在批次確實含掃描件時檢查所選引擎。若缺少 PaddlePaddle／PaddleOCR、MinerU 或其模型，依 `references/ocr-routing.md` 指定的官方／可信來源下載、安裝、設定並驗證；通過後接續原批次，不必重問使用者已授權的按需安裝。安裝檔、Python 環境及模型只放使用者電腦／快取，不放本技能或 GitHub。若需 UAC、磁碟空間不足或來源無法驗證，清楚回報阻礙，不繞過權限。
 
-## 多工建議與使用者決定
+## 動態工數估算與使用者決定
 
-開始 OCR 前先盤點文件數、總頁數、掃描品質、版面複雜度及可用 CPU／記憶體。依資料量及性質先建議單工或受控多工，說明速度、CPU／記憶體占用及品質取捨，再請使用者決定；未取得選擇前不啟動 OCR。複雜版面及 MinerU Standard 建議單工；大量且版面單純時可建議有限度多工，但只有執行器與進度紀錄支援安全並行時才執行。現有 `ocr_scanned_files.py` 逐份處理，不得多開共寫同一 JSON；若使用者選多工而目前工具不支援，先說明限制並提供單工或安全實作方案。
+開始 OCR 前盤點文件數、總頁數、版面複雜度、CPU 核心／執行緒、可用 RAM、GPU/VRAM 與模型快取。先以代表樣本量測單工峰值 RSS，再按 CPU 可承載量與 RAM 預留量計算 PaddleOCR/MinerU 各自建議 worker 數；說明速度與資源取捨並等使用者決定，未決定前不啟動。PaddleOCR 官方支援多程序包裝 Pipeline API，但每個 worker 的模型副本會增加記憶體。MinerU Standard 預設一個解析工作。進度由主程序集中原子寫入；現有 `ocr_scanned_files.py` 逐份處理，不得多開共寫同一 JSON。
 
 ## 批次處理
 
 1. 先確認專案路徑、紀錄檔和待處理清單；保留原始 PDF／圖片。
 2. 區分有文字層 PDF、純掃描 PDF 與混合 PDF；可直接擷取的頁面不做 OCR。
 3. 按版面挑選引擎；必要依賴缺少時自動準備並通過版本／模型／樣本檢查後，再繼續整批處理。
-4. 一般文件用 PaddleOCR；複雜文件用 MinerU，一次只跑一個 MinerU 工作。只有在腳本和處理紀錄寫入已驗證為 worker-safe 後，才提高 PaddleOCR 並行度；現有 `ocr_scanned_files.py` 為逐份處理，不得直接多開共寫同一份 JSON 紀錄。
+4. 依路由規則動態估算各引擎 worker 數，先說明建議工數及速度／資源取捨，等使用者決定。PaddleOCR 可多程序包裝，但每個 worker 的模型會增加 RAM；MinerU Standard 預設 1 工。現有 `ocr_scanned_files.py` 為逐份處理，只有安全 worker runner 由主程序集中提交進度時才多工。
 5. 每個 MD 加上來源檔名、日期與 tags frontmatter，保留標題層級、表格及頁碼界線；檢查頁面覆蓋、空白、亂碼、金額日期與表格欄列。
 6. 轉換未完成或品質檢查不通過不得標記 `已轉換`。辨識結果仍需人工校對，尤其金額、日期、案號及法律條文。
 
 ## 舊版 PaddleOCR 腳本
 
-`ocr_scanned_files.py` 是早期 PaddleOCR 3.x 實作，保留為現有 PaddleOCR 流程的相容執行器；可在版本、模型和樣本驗證通過後使用。該腳本目前逐份處理，不能宣稱或假設支援多工。腳本首次下載的模型只存本機快取。
+`ocr_scanned_files.py` 是舊版相容腳本，目前硬編 PP-OCRv5_mobile 並逐份處理；不得用它宣稱已測 PP-OCRv6 或安全多工。新 OCR 路由必須使用安裝／更新技能時驗證的 PP-OCRv6/chinese_cht，依資料量與硬體動態估 worker，並由主程序集中原子更新紀錄。
 
 ## 輸出與歸檔
 
