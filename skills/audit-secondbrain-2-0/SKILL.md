@@ -4,7 +4,7 @@ description: 審計第二大腦 2.0（OpenCode）— 預設知識管理入口，
 ---
 
 # 審計第二大腦 2.0 — OpenCode
-規格修訂 2.4（2026-12-03）。保留原有審計功能，僅替換過時 MCP 安裝及重複指令；官方 Skills 是操作指引，不是 MCP Server。
+規格修訂 2.5（2026-12-03）。保留原有審計功能，僅替換過時 MCP 安裝及重複指令；官方 Skills 是操作指引，不是 MCP Server。
 官方：https://github.com/obsidianmd/obsidian-skills | CLI：https://help.obsidian.md/cli
 本技能為整包預設唯一啟用入口；不載入舊版 audit-secondbrain 的完整安裝指南。明確要求舊版才走舊版；既有遷移失敗時保留其可用性。
 

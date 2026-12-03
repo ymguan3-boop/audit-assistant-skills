@@ -68,7 +68,7 @@
 官方來源：[obsidian-skills](https://github.com/obsidianmd/obsidian-skills)、[CLI 文件](https://help.obsidian.md/cli)。Skills 是操作指引，不是 MCP Server。
 
 
-**2.4 OCR 按需安裝與分流（2026-12-03）**：[新版 README](skills/audit-secondbrain-2-0/README.md)｜[新舊功能逐項對照](skills/audit-secondbrain-2-0/references/parity.md)。保留人員資料、標準目錄、三模板、CLAUDE.md 相容及 AGENTS.md、PCode、Web Clipper、每週重整、批次／單檔轉換、四層分類、去重清冊及意見索引；按需載入，不必讀舊版完整指南。既有環境及資料不重建。實機測試仍待執行，不能以靜態對照代替驗收。
+**2.5 OCR 按需安裝、多工決策與分流（2026-12-03）**：[新版 README](skills/audit-secondbrain-2-0/README.md)｜[新舊功能逐項對照](skills/audit-secondbrain-2-0/references/parity.md)。保留人員資料、標準目錄、三模板、CLAUDE.md 相容及 AGENTS.md、PCode、Web Clipper、每週重整、批次／單檔轉換、四層分類、去重清冊及意見索引；按需載入，不必讀舊版完整指南。既有環境及資料不重建。實機測試仍待執行，不能以靜態對照代替驗收。
 
 ### 安裝與升級
 
@@ -76,7 +76,7 @@
 2. 新使用者輸入「審計第二大腦 2.0 安裝」；既有使用者輸入「審計第二大腦 2.0 更新」。新版先檢查本機、Vault 及官方技能，再提出必要差異，遵循權限及機關資安規範。
 3. 其他指令：「審計第二大腦 2.0 檢查」、「審計第二大腦 2.0 修復」、「審計第二大腦 2.0 版本」。原有 `/資料處理`、調查計畫、工作底稿與知識重整規則維持。
 
-**目前狀態：** 2.4 已提供精簡主指令、個人化建置、完整審計業務規則、功能對照及 PCode 腳本；尚未完成 Windows 本機端到端驗收。OCR 引擎缺項時由 Agent 依參考流程按需下載、安裝及設定；repo 不附安裝器或模型。安裝/啟用 CLI 可能需使用者授權；不宣稱已通過整體端到端驗收。GitHub 更新不會自動同步到既有使用者電腦。非公開審計資料不得傳往未核准服務。
+**目前狀態：** 2.5 已提供精簡主指令、個人化建置、完整審計業務規則、功能對照及 PCode 腳本；尚未完成 Windows 本機端到端驗收。OCR 引擎缺項時由 Agent 依參考流程按需下載、安裝及設定；repo 不附安裝器或模型。安裝/啟用 CLI 可能需使用者授權；不宣稱已通過整體端到端驗收。GitHub 更新不會自動同步到既有使用者電腦。非公開審計資料不得傳往未核准服務。
 
 
 ## 技能分類
