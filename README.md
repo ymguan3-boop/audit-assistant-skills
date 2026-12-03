@@ -220,7 +220,7 @@ python run_export.py --export-dir DIR # 指定匯出目錄
 |---|---|---|
 | `audit-secondbrain` | 安裝設定、批次轉換與分類（`/資料處理`）、查核意見四層歸檔、每週知識重整 | 「第二大腦」「知識重整」「/資料處理」 |
 | `audit-investigation-plan` | 調查計畫 11 章節＋相關法規連結＋調閱資料清單＋缺失評估問卷（MD＋WORD） | 「生成調查計畫」 |
-| `audit-working-paper` | 工作底稿／查核意見四階段結構；含金額認定、罰則取捨、查核事實總數明細表（表號、項次引用）、無異常摘要及交稿檢核 | 「生成工作底稿」「查核意見」 |
+| `audit-working-paper` | 工作底稿／查核意見四階段結構；含法規版本認定、金額認定、罰則取捨、查核事實總數明細表（表號、項次引用）、無異常取捨及交稿檢核 | 「生成工作底稿」「查核意見」 |
 
 **安裝指南**：`skills/audit-secondbrain/references/setup-guide.md`（15 個階段完整操作與進階設定）
 
