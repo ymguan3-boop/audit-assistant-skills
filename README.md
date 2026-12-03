@@ -26,7 +26,7 @@
 | 審計專業 | audit-info-publish | 重要政府審計資訊撰寫（分析主題資料、搜尋審計部官網類似案例、按格式撰寫發布稿） |
 | 審計專業 | audit-judgment-draft | 採購申訴審議判斷書簽文撰寫（OCR 判斷書 PDF、自動產出審計機關簽辦公文） |
 | 審計專業 | final-accounts-audit-opinion | 總決算審核意見自動生成（依調查報告及核復檔案產出重要審核意見 WORD 檔） |
-| 審計專業 | ocr-scanned-files | **其他技能** — 掃描 OCR 轉 Markdown；預設 Tesseract 雙工／複雜版面 MinerU，依賴缺少時按需安裝；PaddleOCR 僅相容備援 |
+| 審計專業 | ocr-scanned-files | **其他技能** — 掃描 OCR 轉 Markdown；一般掃描件 PaddleOCR／複雜版面 MinerU，依賴缺少時按需安裝；舊 PaddleOCR 腳本逐份執行 |
 | 審計專業 | slides-qr-remote | **其他技能** — 為 HTML 簡報加入 QR Code 手機遙控功能（聽眾以手機控制翻頁） |
 | 審計專業 | opencode-backup | **其他技能** — opencode 設定（含 MCP 伺服器）GitHub 備份 |
 | GIS/3D | gis3d-development-impact | GIS 3D 開發影響評估（免 API Key 公開 GIS 資料建立互動式 3D GIS 模型、生態/交通/水文/都市/環境/碳排分析） |
@@ -68,7 +68,7 @@
 官方來源：[obsidian-skills](https://github.com/obsidianmd/obsidian-skills)、[CLI 文件](https://help.obsidian.md/cli)。Skills 是操作指引，不是 MCP Server。
 
 
-**2.3 OCR 按需安裝與分流（2026-12-03）**：[新版 README](skills/audit-secondbrain-2-0/README.md)｜[新舊功能逐項對照](skills/audit-secondbrain-2-0/references/parity.md)。保留人員資料、標準目錄、三模板、CLAUDE.md 相容及 AGENTS.md、PCode、Web Clipper、每週重整、批次／單檔轉換、四層分類、去重清冊及意見索引；按需載入，不必讀舊版完整指南。既有環境及資料不重建。實機測試仍待執行，不能以靜態對照代替驗收。
+**2.4 OCR 按需安裝與分流（2026-12-03）**：[新版 README](skills/audit-secondbrain-2-0/README.md)｜[新舊功能逐項對照](skills/audit-secondbrain-2-0/references/parity.md)。保留人員資料、標準目錄、三模板、CLAUDE.md 相容及 AGENTS.md、PCode、Web Clipper、每週重整、批次／單檔轉換、四層分類、去重清冊及意見索引；按需載入，不必讀舊版完整指南。既有環境及資料不重建。實機測試仍待執行，不能以靜態對照代替驗收。
 
 ### 安裝與升級
 
@@ -76,7 +76,7 @@
 2. 新使用者輸入「審計第二大腦 2.0 安裝」；既有使用者輸入「審計第二大腦 2.0 更新」。新版先檢查本機、Vault 及官方技能，再提出必要差異，遵循權限及機關資安規範。
 3. 其他指令：「審計第二大腦 2.0 檢查」、「審計第二大腦 2.0 修復」、「審計第二大腦 2.0 版本」。原有 `/資料處理`、調查計畫、工作底稿與知識重整規則維持。
 
-**目前狀態：** 2.3 已提供精簡主指令、個人化建置、完整審計業務規則、功能對照及 PCode 腳本；尚未完成 Windows 本機端到端驗收。OCR 引擎缺項時由 Agent 依參考流程按需下載、安裝及設定；repo 不附安裝器或模型。安裝/啟用 CLI 可能需使用者授權；不宣稱已通過整體端到端驗收。GitHub 更新不會自動同步到既有使用者電腦。非公開審計資料不得傳往未核准服務。
+**目前狀態：** 2.4 已提供精簡主指令、個人化建置、完整審計業務規則、功能對照及 PCode 腳本；尚未完成 Windows 本機端到端驗收。OCR 引擎缺項時由 Agent 依參考流程按需下載、安裝及設定；repo 不附安裝器或模型。安裝/啟用 CLI 可能需使用者授權；不宣稱已通過整體端到端驗收。GitHub 更新不會自動同步到既有使用者電腦。非公開審計資料不得傳往未核准服務。
 
 
 ## 技能分類
@@ -362,19 +362,19 @@ python build_report.py --plan "調查計畫.docx" --workpapers "底稿1.docx" --
 
 ### 13. ocr-scanned-files — 掃描件 OCR 轉 Markdown
 
-一般印刷文件預設用 Tesseract 雙工；表格密集、多欄或閱讀順序複雜時優先用本機 MinerU。缺少所需工具、語系或模型時，依技能 references/ocr-routing.md 從官方／可信來源自動協助下載、安裝、設定、驗證，通過後續跑。模型與執行檔留在本機，不上傳 GitHub，不將機關文件送到遠端 OCR。
+一般掃描文字預設用本機 PaddleOCR；表格密集、多欄或閱讀順序複雜時優先用本機 MinerU Standard。舊版 PaddleOCR 腳本逐份處理，安全多工尚未實作。缺少所需工具、語系或模型時，依技能 references/ocr-routing.md 從官方／可信來源自動協助下載、安裝、設定、驗證，通過後續跑。模型與執行檔留在本機，不上傳 GitHub，不將機關文件送到遠端 OCR。
 
 | 功能 | 說明 |
 |------|------|
-| 批次 OCR | 處理 `status=掃描件` 的 PDF／圖片，依版面分流 Tesseract／MinerU |
-| 併行方式 | Tesseract 同時最多 2 工；MinerU 同時 1 工 |
+| 批次 OCR | 處理 `status=掃描件` 的 PDF／圖片，依版面分流 PaddleOCR／MinerU |
+| 併行方式 | 現有 PaddleOCR 腳本逐份處理；MinerU 同時 1 工 |
 | 斷點續跑 | 每份完成後寫回處理紀錄，失敗項目保留並可重跑 |
 | MD 品管 | 保留 frontmatter、標題、表格與頁次；檢查頁面覆蓋、數字及欄列 |
-| Paddle 相容 | 舊 `ocr_scanned_files.py` 僅於使用者明確指定 PaddleOCR 時執行 |
+| PaddleOCR 腳本 | `ocr_scanned_files.py` 是逐份執行的舊實作，已納入 PaddleOCR 一般文件路由；暫不並行啟動 |
 
 **常用指令**：在 OpenCode 中說「批次 OCR」「掃描件轉文字」「OCR 掃描」「ocr-scanned-files」。
 
-詳見 [`ocr-routing.md`](skills/ocr-scanned-files/references/ocr-routing.md)。PaddleOCR 舊腳本及其安裝依賴只作相容用途，不是預設引擎。
+詳見 [`ocr-routing.md`](skills/ocr-scanned-files/references/ocr-routing.md)。PaddlePaddle/PaddleOCR 僅在含掃描件且尚未安裝時，才按需安裝至使用者隔離環境；不下載安裝器或模型至技能目錄。
 ---
 
 ## 其他技能
@@ -748,7 +748,7 @@ fetch_bidders.py 啟動
 
 ### 完整安裝包的版本選擇（必讀）
 
-- 全新安裝：安裝其他所有所需技能時，只將 `skills/audit-secondbrain-2-0/` 註冊至 OpenCode 的技能搜尋目錄；排除 `skills/audit-secondbrain/` 作為可觸發技能。2.3 已內建 OCR 按需安裝及分流規則與 PCode 工具；須完整複製 2.0 資料夾（含 references、scripts），不必載入舊版完整指南。保留舊版 GitHub 資料夾。
+- 全新安裝：安裝其他所有所需技能時，只將 `skills/audit-secondbrain-2-0/` 註冊至 OpenCode 的技能搜尋目錄；排除 `skills/audit-secondbrain/` 作為可觸發技能。2.4 已內建 PaddleOCR + MinerU 按需安裝及分流規則與 PCode 工具；須完整複製 2.0 資料夾（含 references、scripts），不必載入舊版完整指南。保留舊版 GitHub 資料夾。
 - 既有安裝：先同步 2.0，執行「審計第二大腦 2.0 更新」，成功驗證後，經使用者授權將舊版入口移出技能搜尋範圍或以宿主權限停用；失敗則保留舊版可用。禁止覆蓋原有 Vault、重複安裝依賴或重複建立排程。
 - AI Agent 依 README 安裝整包時必須按本規則篩選，不得無差別複製所有技能或執行舊版 mcpvault 強制安裝流程。舊版必要參考檔案仍可供 2.0 讀取；其他相依技能的舊 MCP 呼叫須先驗證相容性。
 - 下載 ZIP 或 clone 只取得檔案，並不會自動執行安裝。本規則適用人工及 Agent 安裝；未驗證獨立安裝包腳本，不宣稱下載即已啟用。

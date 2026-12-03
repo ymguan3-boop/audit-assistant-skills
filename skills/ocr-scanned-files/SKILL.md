@@ -1,28 +1,28 @@
 ---
 name: ocr-scanned-files
-description: 掃描件批次 OCR 轉 Markdown — 一般文件採 Tesseract 雙工，複雜版面或表格採 MinerU 本機解析；缺少引擎或模型時按可信來源自動協助下載、安裝、設定、驗證後續跑。說「批次 OCR」「掃描件轉文字」「OCR 掃描」「ocr-scanned-files」時載入
+description: 掃描件批次 OCR 轉 Markdown — 一般文件採 PaddleOCR 本機辨識，複雜版面或表格採 MinerU；缺少引擎或模型時按可信來源自動協助下載、安裝、設定、驗證後續跑。說「批次 OCR」「掃描件轉文字」「OCR 掃描」「ocr-scanned-files」時載入
 ---
 
 # 掃描件批次 OCR 轉 Markdown
 
-處理「資料處理紀錄.json」中 `status=掃描件` 的 PDF／圖片，輸出含 frontmatter 的 Markdown，更新處理紀錄並支援斷點續跑。先讀本技能目錄的 `references/ocr-routing.md`：一般文件用 Tesseract（最多兩工）；表格密集、多欄或閱讀順序複雜時用本機 MinerU（單工）。
+處理「資料處理紀錄.json」中 `status=掃描件` 的 PDF／圖片，輸出含 frontmatter 的 Markdown，更新處理紀錄並支援斷點續跑。先讀本技能目錄的 `references/ocr-routing.md`：一般掃描文件用本機 PaddleOCR；表格密集、多欄、圖文混排或閱讀順序複雜時用本機 MinerU Standard。按文件分流，不預設對同一份文件連續跑兩套引擎。
 
 ## 依賴自動準備
 
-僅在批次確實含掃描件時檢查所選引擎。若缺少 Tesseract、繁中語系、MinerU 或其模型，依 `references/ocr-routing.md` 指定的官方／可信來源下載、安裝、設定並驗證；通過後接續原批次，不必重問使用者已授權的按需安裝。安裝檔、Python 環境及模型只放使用者電腦／快取，不放本技能或 GitHub。若需 UAC、磁碟空間不足或來源無法驗證，清楚回報阻礙，不繞過權限。
+僅在批次確實含掃描件時檢查所選引擎。若缺少 PaddlePaddle／PaddleOCR、MinerU 或其模型，依 `references/ocr-routing.md` 指定的官方／可信來源下載、安裝、設定並驗證；通過後接續原批次，不必重問使用者已授權的按需安裝。安裝檔、Python 環境及模型只放使用者電腦／快取，不放本技能或 GitHub。若需 UAC、磁碟空間不足或來源無法驗證，清楚回報阻礙，不繞過權限。
 
 ## 批次處理
 
 1. 先確認專案路徑、紀錄檔和待處理清單；保留原始 PDF／圖片。
 2. 區分有文字層 PDF、純掃描 PDF 與混合 PDF；可直接擷取的頁面不做 OCR。
 3. 按版面挑選引擎；必要依賴缺少時自動準備並通過版本／模型／樣本檢查後，再繼續整批處理。
-4. Tesseract 一般文件最多同時兩個工作；MinerU 複雜文件最多一個工作。依序合併頁面，逐檔寫入處理紀錄，保留失敗項目並支援續跑。
+4. 一般文件用 PaddleOCR；複雜文件用 MinerU，一次只跑一個 MinerU 工作。只有在腳本和處理紀錄寫入已驗證為 worker-safe 後，才提高 PaddleOCR 並行度；現有 `ocr_scanned_files.py` 為逐份處理，不得直接多開共寫同一份 JSON 紀錄。
 5. 每個 MD 加上來源檔名、日期與 tags frontmatter，保留標題層級、表格及頁碼界線；檢查頁面覆蓋、空白、亂碼、金額日期與表格欄列。
 6. 轉換未完成或品質檢查不通過不得標記 `已轉換`。辨識結果仍需人工校對，尤其金額、日期、案號及法律條文。
 
 ## 舊版 PaddleOCR 腳本
 
-`ocr_scanned_files.py` 是早期 PaddleOCR 3.x 實作，保留作相容備援；一般資料處理不得預設執行它。只有使用者明確指定 PaddleOCR，或 Tesseract／MinerU 不適用且使用者同意改用 PaddleOCR 時，才檢查其 Python 相依、執行腳本並記錄選用原因。腳本首次下載的模型只存本機快取。
+`ocr_scanned_files.py` 是早期 PaddleOCR 3.x 實作，保留為現有 PaddleOCR 流程的相容執行器；可在版本、模型和樣本驗證通過後使用。該腳本目前逐份處理，不能宣稱或假設支援多工。腳本首次下載的模型只存本機快取。
 
 ## 輸出與歸檔
 

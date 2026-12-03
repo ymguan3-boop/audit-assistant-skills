@@ -2,7 +2,7 @@
 原始依據：skills/audit-secondbrain/references/setup-guide.md（blob ad0b33b71a642302128b6f73936b225f7ab233b5）。舊版原檔保留。
 | 舊步驟／功能 | 新版位置 | 處理 |
 |---|---|---|
-| 0–1 環境、Node、Python、Pandoc、Tesseract、中文語系、Selenium | SKILL §2、bootstrap §3 | 保留，按需且缺少才安裝 |
+| 0–1 環境、Node、Python、Pandoc、PaddleOCR、OCR 模型、Selenium | SKILL §2、bootstrap §3 | 保留，按需且缺少才安裝 |
 | 2 姓名、職系、單位、職稱、語言、偏好 | bootstrap §1 | 保留兩版聯集，僅缺項詢問 |
 | 3–5 Obsidian、Vault 路徑、目錄、開啟 | bootstrap §1–3 | 保留 |
 | 6–7 MCP 串接與重啟 | SKILL §2–4 | 官方 CLI 優先、檔案/舊 MCP 備援 |
@@ -22,6 +22,6 @@
 | 版本、冪等與回復 | SKILL §2–4 | 2.0 新增 |
 靜態規則對照不等同本機實測。轉換完整腳本未從所查舊 GitHub 路徑取得，舊指南只有摘要；新版提供完整操作規格並要求重用或建置/驗證本機工具。PCode 腳本尚未對正式網站實測；任何失敗均不可標 PASS。
 
-## 規格修訂 2.3（2026-12-03）
+## 規格修訂 2.4（2026-12-03）
 
-- /資料處理遇到 OCR 缺少引擎、語系或模型時，依 references/ocr-routing.md 使用可信來源按需自動下載、安裝、設定、驗證後續跑。一般文件採 Tesseract 最多雙工，複雜表格或版面採本機 MinerU 單工。僅提交技能文件，不提交程式、套件或模型。
+- /資料處理遇到 OCR 缺少引擎、語系或模型時，依 references/ocr-routing.md 使用可信來源按需自動下載、安裝、設定、驗證後續跑。一般掃描文字採本機 PaddleOCR；複雜表格或版面採本機 MinerU Standard。舊 PaddleOCR 腳本仍逐份執行，尚未驗證安全多工。僅提交技能文件，不提交程式、套件或模型。
