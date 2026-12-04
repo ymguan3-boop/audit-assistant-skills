@@ -13,14 +13,14 @@ description: 掃描件批次 OCR 轉 Markdown — 一般文件採 PaddleOCR 本�
 
 ## 動態工數估算與使用者決定
 
-開始 OCR 前盤點文件數、總頁數、版面複雜度、CPU 核心／執行緒、可用 RAM、GPU/VRAM 與模型快取。先以代表樣本量測單工峰值 RSS，再按 CPU 可承載量與 RAM 預留量計算 PaddleOCR/MinerU 各自建議 worker 數；說明速度與資源取捨並等使用者決定，未決定前不啟動。PaddleOCR 官方支援多程序包裝 Pipeline API，但每個 worker 的模型副本會增加記憶體。MinerU Standard 預設一個解析工作。進度由主程序集中原子寫入；現有 `ocr_scanned_files.py` 逐份處理，不得多開共寫同一 JSON。
+開始 OCR 前盤點文件數、總頁數、版面複雜度、CPU 核心／執行緒、可用 RAM、GPU/VRAM 與模型快取。先以代表樣本量測單工峰值 RSS，再按 CPU 可承載量與 RAM 預留量計算 PaddleOCR/MinerU 各自建議 worker 數；在聊天直接列出編號選項、建議與取捨並等使用者回覆，不可只稱已送出選擇題，未決定前不啟動。工數選項必須直接在一般聊天中編號列出並標示建議；互動選擇工具只能輔助，不可只說已送出選擇題。使用者回覆前不得開始正式批次。PaddleOCR 官方支援多程序包裝 Pipeline API，但每個 worker 的模型副本會增加記憶體。MinerU Standard 預設一個解析工作。進度由主程序集中原子寫入；現有 `ocr_scanned_files.py` 逐份處理，不得多開共寫同一 JSON。
 
 ## 批次處理
 
 1. 先確認專案路徑、紀錄檔和待處理清單；保留原始 PDF／圖片。
 2. 區分有文字層 PDF、純掃描 PDF 與混合 PDF；可直接擷取的頁面不做 OCR。
 3. 按版面挑選引擎；必要依賴缺少時自動準備並通過版本／模型／樣本檢查後，再繼續整批處理。
-4. 依路由規則動態估算各引擎 worker 數，先說明建議工數及速度／資源取捨，等使用者決定。PaddleOCR 可多程序包裝，但每個 worker 的模型會增加 RAM；MinerU Standard 預設 1 工。現有 `ocr_scanned_files.py` 為逐份處理，只有安全 worker runner 由主程序集中提交進度時才多工。
+4. 依路由規則動態估算各引擎 worker 數，先在一般聊天列出編號工數選項、標示建議及速度／資源取捨，等使用者回覆後再開始。PaddleOCR 可多程序包裝，但每個 worker 的模型會增加 RAM；MinerU Standard 預設 1 工。現有 `ocr_scanned_files.py` 為逐份處理，只有安全 worker runner 由主程序集中提交進度時才多工。
 5. 每個 MD 加上來源檔名、日期與 tags frontmatter，保留標題層級、表格及頁碼界線；檢查頁面覆蓋、空白、亂碼、金額日期與表格欄列。
 6. 轉換未完成或品質檢查不通過不得標記 `已轉換`。辨識結果仍需人工校對，尤其金額、日期、案號及法律條文。
 
