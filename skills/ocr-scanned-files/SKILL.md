@@ -1,11 +1,11 @@
 ---
 name: ocr-scanned-files
-description: 掃描件批次 OCR 轉 Markdown — 一般文件採 PaddleOCR 本機辨識，複雜版面或表格採 MinerU；缺少引擎或模型時按可信來源自動協助下載、安裝、設定、驗證後續跑。說「批次 OCR」「掃描件轉文字」「OCR 掃描」「ocr-scanned-files」時載入
+description: 掃描件批次 OCR 轉 Markdown — 一般文件可選 Tesseract 或 PaddleOCR 本機辨識，複雜版面或表格可選 MinerU；缺少引擎或模型時按可信來源自動協助下載、安裝、設定、驗證後續跑。說「批次 OCR」「掃描件轉文字」「OCR 掃描」「ocr-scanned-files」時載入
 ---
 
 # 掃描件批次 OCR 轉 Markdown
 
-處理「資料處理紀錄.json」中 `status=掃描件` 的 PDF／圖片，輸出含 frontmatter 的 Markdown，更新處理紀錄並支援斷點續跑。先讀本技能目錄的 `references/ocr-routing.md`：一般掃描文件用本機 PaddleOCR 最新相容繁中模型（安裝／更新技能時驗證 PP-OCRv6/chinese_cht）；表格密集、多欄、圖文混排或閱讀順序複雜時用本機 MinerU，依硬體選 Basic 或 Standard。按文件分流，不預設對同一份文件連續跑兩套引擎。
+處理「資料處理紀錄.json」中 `status=掃描件` 的 PDF／圖片，輸出含 frontmatter 的 Markdown，更新處理紀錄並支援斷點續跑。先讀本技能目錄的 `references/ocr-routing.md`，在聊天列出 Tesseract、PaddleOCR、MinerU 的可行方案、預估完成時間與可量化的樣本品質證據，等使用者選方案後再列工數選項：一般掃描文件用本機 PaddleOCR 最新相容繁中模型（安裝／更新技能時驗證 PP-OCRv6/chinese_cht）；表格密集、多欄、圖文混排或閱讀順序複雜時用本機 MinerU，依硬體選 Basic 或 Standard。按文件分流，不預設對同一份文件連續跑兩套引擎。
 
 ## 依賴自動準備
 
